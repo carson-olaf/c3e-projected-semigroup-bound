@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "A finite projected-semigroup lower bound for the sum-difference constant C₃ₑ"
+  description: >-
+    For a finite non-empty set A of integers, the unnormalized single-set
+    sum-difference exponent C₃ₑ (Problem 6.43 of Georgiev, Gómez-Serrano, Tao,
+    and Wagner 2025) is the least constant with |A - A| <= |A + A|^(C₃ₑ),
+    equivalently sup_A log|A - A| / log|A + A|. This pure Lean 4 (Init-only,
+    zero-Mathlib) formalization constructs an explicit finite non-empty set
+    A subset Z at block length N = 10^24 by projecting the two-variable product
+    semigroup <4,5>^2 via (s, t) -> 71s + 72t with unequal digit costs
+    w(s, t) = 2215s + 2216t and carry-free base Q = 26209, and proves
+    |A - A|^(10^13) > |A + A|^12725583638973 with |A| >= 1 and |A + A| >= 2,
+    implying C₃ₑ > 1.2725583638973. Taking positive real logarithms to pass
+    from the integer power inequality to the real supremum sits outside Lean;
+    no asymptotic limiting theorem is claimed or formalized.
+  authors: [Carson Olafson]
+  responsible_maintainers: [Carson Olafson]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [11B30]
+sources:
+  - title: "Projected two-variable semigroup lower bound C₃ₑ > 1.2725583638973"
+    authors: [Carson Olafson]
+    type: paper
+    location: "PROOF.md at the repository root"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Accompanying self-contained mathematical writeup of the finite
+      projected-semigroup construction at N = 10^24. No asymptotic limiting
+      theorem is claimed or formalized. No external peer review or established
+      priority is claimed.
+  - title: "Mathematical exploration and discovery at scale"
+    authors: [Bogdan Georgiev, Javier Gómez-Serrano, Terence Tao, Adam Zsolt Wagner]
+    type: paper
+    id: "https://arxiv.org/abs/2511.02864"
+    relationship: background
+    note: >-
+      Problem 6.43 (§6.25) formulates the unnormalized single-set
+      sum-difference constant C₃ₑ.
+  - title: "On the number of sums and differences"
+    authors: [François Hennecart, G. Robert, A. Yudin]
+    type: paper
+    id: "https://www.numdam.org/item/AST_1999__258__173_0/"
+    relationship: background
+    note: >-
+      Classical high-dimensional simplex lower bound log(1 + sqrt(2)) / log 2.
+  - title: "Two-temperature cyclic compression for the Gyarmati-Hennecart-Ruzsa constant"
+    authors: [Carson Olafson]
+    type: paper
+    id: "https://github.com/carson-olaf/c3a-two-temperature-bound/tree/033952dc1ca04e62a7b2a341561d07c9809437b9"
+    relationship: background
+    note: >-
+      Prior <4,5> masked-digit simplex construction for C₃ₐ (PALOMAR-2026-10-29-000038 v1).
+      The present work introduces a new two-variable projected-semigroup
+      construction (71s + 72t on <4,5>^2 with unequal costs 2215s + 2216t)
+      in pure Lean 4 with zero Mathlib dependencies.
+related_formalizations: []
+status:
+  scope: >-
+    Proves existence of an explicit finite non-empty integer set A subset Z
+    with exact finite cardinalities |A| >= 1, |A + A| >= 2, and
+    |A - A|^(10^13) > |A + A|^12725583638973. Comparator checks
+    PalomarC3e.c3e_world_record; C3eRecord.c3e_world_record is the underlying
+    proof API (along with the 12-digit corollary C3eRecord.c3e_gt_127255836389).
+    The three concrete definitions (HasCard, Sumset, Diffset) belong to the
+    compared theorem's statement closure; definition_names is empty.
+    Challenge contains one intentional theorem placeholder for Comparator;
+    Solution and all C3eRecord modules contain zero sorry, zero native_decide,
+    and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PalomarC3e.c3e_world_record
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6.2 Astra]
+      tool_setup: >-
+        Discovered the (s, t) -> 71s + 72t projected <4,5>^2 semigroup
+        construction with unequal digit costs 2215s + 2216t and generated the
+        finite integer certificate cert_C3e.json.
+    - method: agent
+      models: [Gemini 4 Neon]
+      tool_setup: >-
+        Authored the pure Lean 4 (Init-only, zero-Mathlib) formalization
+        C3eRecord (pure-Nat Csiszar-Korner type counting, Chernoff upper bound,
+        O(1) semigroup minimum-cost solver, fixed-point dyadic and convexity
+        bounds, and 16 kernel-checked rfl certificate chunks) and Palomar
+        packaging.
+    - method: agent
+      models: [Claude Opus 5.5]
+      tool_setup: >-
+        Performed blind cross-family verification: (1) independent 70-digit
+        Python standard-library decimal interval replay of cert_C3e.json with
+        13/13 mutation controls and 4/4 brute-force integer checks, and
+        (2) independent Lean 4 statement-fidelity audit, forbidden-token scan,
+        clean lake build, #print axioms check, and leanchecker replay.
+  notes: >-
+    Carson Olafson is the human author and responsible maintainer. AI models
+    are credited here as tools, not as project authors. Complete prompt logs
+    are not archived.
+fidelity:
+  divergences: >-
+    The Lean theorem proves the exact finite integer inequality
+    |A - A|^(10^13) > |A + A|^12725583638973 with |A| >= 1 and |A + A| >= 2
+    for the concrete N = 10^24 set A subset Z. Passing from this inequality to
+    C₃ₑ = sup_A log|A - A| / log|A + A| > 1.2725583638973 by taking positive
+    real logarithms is a one-line elementary step outside Lean. No asymptotic
+    limiting theorem is formalized. Novelty and priority are not established
+    by this formalization or by mechanical preflight checks.
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.5]
+  notes: >-
+    Cross-family adversarial review of both the numerical certificate (zero
+    shared code, 70-digit stdlib interval arithmetic) and the Lean 4 proof
+    (statement fidelity against constants/3e.md, expanded-notation typecheck,
+    clean lake build, leanchecker replay, and axiom audit) passed on
+    2026-12-02. See INDEPENDENT_AUDIT_REPORT.md. No external human peer review,
+    Palomar editorial clearance, or registration is claimed prior to registry
+    review.
+alignment:
+  namespace: "PalomarC3e (comparison interface); C3eRecord (proof)"
+  statements:
+    - source: "PROOF.md, Theorem 1 (finite bound at N = 10^24)"
+      lean: PalomarC3e.c3e_world_record
+      module: Solution
+      status: proved
+      note: "Supplied directly by C3eRecord.c3e_world_record."
+acknowledgements: >-
+  Terence Tao and contributors to teorth/optimizationproblems for maintaining
+  the C₃ₑ benchmark and public verification standards; the Lean 4 developers
+  for the Lean kernel and leanchecker.

@@ -1,0 +1,7 @@
+_repro/
+__pycache__/
+*.pyc
+*.tmp
+
+# Lean build artifacts
+formalization/lean/.lake/
